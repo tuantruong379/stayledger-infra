@@ -38,4 +38,5 @@ images:
     # hotel-assistant-api Service and every admin login returned 500.
     # 2026-09-28: fd4ed63 (security headers: HSTS, X-Frame-Options, nosniff, referrer,
     # permissions, CSP frame-ancestors), set image on container "frontend".
-    digest: sha256:4e460cc96736383d601f0e443ed4f8cfaddc00a59deffebadf4d9a8ff354b19f
+    # 2026-10-19: a8a4e8c (clean up legacy token no-ops and align knip entry).
+    digest: sha256:3a6a78aae906bb948f378c68687ef9d992dd340518af83c380500e1e00bda975

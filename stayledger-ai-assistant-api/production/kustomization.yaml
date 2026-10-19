@@ -43,6 +43,11 @@ patches:
   - path: patches/redis-pv-production.yaml
   - path: patches/postgres-backup-pv-production.yaml
 
+# Promotion 2026-10-19 (r68): release/1.8.2 @ 949f2a8 by scoped `set image` (10 Deployments +
+# rag-eval / kb-retention CronJobs). SonarQube cleanup, CI push timeout/retry fixes.
+# Verified on staging and production: /readyz 200, /health 200.
+# Digest: sha256:2f5872d06e9f0b8e4be7210532b34bd783ff7a275dda7f1d0b4c0e26313026ed
+#
 # Promotion 2026-09-30 (r67): release/1.7.22 @ 6124a6b by scoped `set image` (8 Deployments incl.
 # kb-raw/kb-canonical/rag-eval workers + rag-eval / kb-retention CronJobs). A single-branch
 # tenant's webhook binds its only branch (azure no longer answers "please choose a branch"); the
@@ -139,4 +144,4 @@ patches:
 images:
   - name: putin111/stayledger-ai-assistant-api
     newName: putin111/stayledger-ai-assistant-api
-    digest: sha256:e4c226c818e49179010b69e5123453f80645fc3fcd07d9109b5d5f6c12e128b3
+    digest: sha256:2f5872d06e9f0b8e4be7210532b34bd783ff7a275dda7f1d0b4c0e26313026ed

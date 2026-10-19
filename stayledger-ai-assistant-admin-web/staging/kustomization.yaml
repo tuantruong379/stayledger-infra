@@ -67,6 +67,5 @@ images:
     # generation (needs api c9b18ae for GET /kb/generations).
     # Tag: 6599c51 (2026-09-27) -- next 16.3.6 (GHSA-2xp9-vwfh-vxw4 RCE), 138 unused i18n keys
     # dropped, package-lock.json resynced (the Dockerfile uses npm ci).
-    # Tag: fd4ed63 (2026-09-27) -- security headers (HSTS, X-Frame-Options, nosniff, referrer,
-    # permissions, CSP frame-ancestors) on every page.
-    digest: sha256:4e460cc96736383d601f0e443ed4f8cfaddc00a59deffebadf4d9a8ff354b19f
+    # Tag: a8a4e8c (2026-10-19) -- clean up legacy token no-ops and align knip entry
+    digest: sha256:3a6a78aae906bb948f378c68687ef9d992dd340518af83c380500e1e00bda975

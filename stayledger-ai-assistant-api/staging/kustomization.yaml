@@ -1770,6 +1770,5 @@ patches:
 images:
   - name: putin111/stayledger-ai-assistant-api
     newName: putin111/stayledger-ai-assistant-api
-    # 6124a6b (2026-09-30): single-branch webhook auto-binds its branch; configured hotline
-    # counts as evidence for the hallucination guard.
-    digest: sha256:e4c226c818e49179010b69e5123453f80645fc3fcd07d9109b5d5f6c12e128b3
+    # 949f2a8 (2026-10-19): release/1.8.2
+    digest: sha256:2f5872d06e9f0b8e4be7210532b34bd783ff7a275dda7f1d0b4c0e26313026ed
