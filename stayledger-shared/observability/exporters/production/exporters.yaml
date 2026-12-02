@@ -85,6 +85,14 @@ spec:
           env:
             - name: REDIS_ADDR
               value: redis://stayledger-redis.stayledger.svc.cluster.local:6379
+            # PMS Redis requires a password since 2026-12-02 (A-01). This Secret holds a
+            # copy of stayledger-secrets/redis-password, because a secretKeyRef cannot
+            # cross namespaces. Create it before restarting Redis with requirepass.
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-exporter-auth
+                  key: redis-password
           ports:
             - containerPort: 9121
               name: metrics

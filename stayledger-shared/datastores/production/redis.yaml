@@ -96,7 +96,11 @@ spec:
       containers:
       - name: redis
         image: redis:7-alpine
-        command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+        # Require a password (architecture review 2026-12-02, A-01 P0). Until then Redis
+        # ran with no auth and REDIS_PASSWORD was set but never passed to redis-server.
+        # The password is a command-line arg rather than in redis.conf so it never lands
+        # in the ConfigMap. Clients authenticate through stayledger-secrets/redis-url.
+        command: ["sh", "-c", "exec redis-server /usr/local/etc/redis/redis.conf --requirepass \"$REDIS_PASSWORD\""]
         ports:
         - containerPort: 6379
           name: redis
@@ -106,7 +110,15 @@ spec:
             secretKeyRef:
               name: stayledger-secrets
               key: redis-password
-              optional: true
+              optional: false
+        # redis-cli reads REDISCLI_AUTH, so the probes authenticate without the password
+        # appearing in the probe command.
+        - name: REDISCLI_AUTH
+          valueFrom:
+            secretKeyRef:
+              name: stayledger-secrets
+              key: redis-password
+              optional: false
         volumeMounts:
         - name: redis-data
           mountPath: /data
