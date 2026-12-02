@@ -89,6 +89,8 @@ metadata:
 spec:
   # 22:30 Asia/Ho_Chi_Minh = 15:30 UTC (K8s CronJob schedule is UTC)
   schedule: "30 15 * * *"
+  # Suspended 2026-11-19 at owner's request (backups paused on staging + production). Set false to resume.
+  suspend: true
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3

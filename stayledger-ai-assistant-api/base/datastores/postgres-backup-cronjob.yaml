@@ -111,7 +111,8 @@ spec:
   # 02:00 Asia/Ho_Chi_Minh — explicit timeZone so schedule is not UTC-ambiguous (BKP-01).
   schedule: "0 2 * * *"
   timeZone: Asia/Ho_Chi_Minh
-  suspend: false
+  # Suspended 2026-11-19 at owner's request (backups paused on staging + production). Set false to resume.
+  suspend: true
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 2
   failedJobsHistoryLimit: 2

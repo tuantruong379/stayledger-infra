@@ -102,6 +102,8 @@ metadata:
     environment: production
 spec:
   schedule: "0 23 * * *"
+  # Suspended 2026-11-19 at owner's request (backups paused on staging + production). Set false to resume.
+  suspend: true
   timeZone: Asia/Ho_Chi_Minh
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1  # matches live (was changed on-cluster, never in git)

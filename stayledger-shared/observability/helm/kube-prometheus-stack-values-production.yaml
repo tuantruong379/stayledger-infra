@@ -89,6 +89,15 @@ alertmanager:
     # namespace=stayledger / stayledger-ai-assistant. The default (OnNamespace) would only
     # route alerts from observability itself. Added 2026-09-27 with the production
     # AlertmanagerConfig (stayledger-shared/production/alertmanager-config.yaml).
+    # Keep discovery scoped to the production config. An empty namespace selector makes
+    # this cluster-wide and lets unrelated tenants break Alertmanager reconciliation.
+    alertmanagerConfigSelector:
+      matchLabels:
+        app: stayledger
+        release: kps
+    alertmanagerConfigNamespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: observability
     alertmanagerConfigMatcherStrategy:
       type: None
     resources:

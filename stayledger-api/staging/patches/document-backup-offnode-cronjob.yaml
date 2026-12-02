@@ -6,6 +6,8 @@ metadata:
   name: stayledger-document-backup-offnode
 spec:
   schedule: "30 22 * * *"
+  # Suspended 2026-11-19 at owner's request (backups paused on staging + production). Set false to resume.
+  suspend: true
   timeZone: Asia/Ho_Chi_Minh
   jobTemplate:
     spec:
