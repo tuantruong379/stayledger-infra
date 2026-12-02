@@ -1,0 +1,94 @@
+# Ingress NetworkPolicies for the PMS production datastores (namespace `stayledger`).
+#
+# Why: architecture review 2026-12-02, finding A-01 (P0). PMS Redis runs without a
+# password, and nothing restricted who could reach Redis, Postgres or PgBouncer. Every
+# pod in the cluster could connect, including the co-tenant namespaces `cluers-website`
+# and `flownexa-chatbot-platform-staging` on the same node. These policies are half of
+# the fix; the Redis `requirepass` change is the other half.
+#
+# Ported from ../staging/datastore-networkpolicies.yaml. The client list was enumerated
+# from live production on 2026-12-02:
+#   - postgres:  pgbouncer, api (migrations run in its pod), ai-worker, the backup
+#                CronJob pods (label app=stayledger-postgres), observability/postgres-exporter
+#   - pgbouncer: api, ai-worker, observability/pgbouncer-exporter
+#   - redis:     api, ai-worker, observability/redis-exporter
+# admin-web, landing and the document-backup job use none of these datastores (no
+# REDIS/DATABASE env). The AI namespace reaches the PMS only over HTTP.
+# Probes are exec (redis, postgres) or kubelet tcpSocket (pgbouncer); traffic from the
+# node is not subject to these policies.
+#
+# Apply:    kubectl --context stayledger diff -f datastore-networkpolicies.yaml
+#           kubectl --context stayledger apply -f datastore-networkpolicies.yaml
+# Rollback: kubectl --context stayledger delete -f datastore-networkpolicies.yaml
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: stayledger-pgbouncer-ingress
+  namespace: stayledger
+  labels:
+    app: stayledger-pgbouncer
+    environment: production
+spec:
+  podSelector:
+    matchLabels:
+      app: stayledger-pgbouncer
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: { matchLabels: { app: stayledger-api } }
+        - podSelector: { matchLabels: { app: stayledger-ai-worker } }
+      ports: [{ protocol: TCP, port: 5432 }]
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: observability } }
+          podSelector: { matchLabels: { app: pgbouncer-exporter } }
+      ports: [{ protocol: TCP, port: 5432 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: stayledger-postgres-ingress
+  namespace: stayledger
+  labels:
+    app: stayledger-postgres
+    environment: production
+spec:
+  podSelector:
+    matchLabels:
+      app: stayledger-postgres
+      component: database
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: { matchLabels: { app: stayledger-pgbouncer } }
+        - podSelector: { matchLabels: { app: stayledger-api } }
+        - podSelector: { matchLabels: { app: stayledger-ai-worker } }
+        - podSelector: { matchLabels: { app: stayledger-postgres } }
+      ports: [{ protocol: TCP, port: 5432 }]
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: observability } }
+          podSelector: { matchLabels: { app: postgres-exporter } }
+      ports: [{ protocol: TCP, port: 5432 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: stayledger-redis-ingress
+  namespace: stayledger
+  labels:
+    app: stayledger-redis
+    environment: production
+spec:
+  podSelector:
+    matchLabels:
+      app: stayledger-redis
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: { matchLabels: { app: stayledger-api } }
+        - podSelector: { matchLabels: { app: stayledger-ai-worker } }
+      ports: [{ protocol: TCP, port: 6379 }]
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: observability } }
+          podSelector: { matchLabels: { app: redis-exporter } }
+      ports: [{ protocol: TCP, port: 6379 }]
