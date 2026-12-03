@@ -52,7 +52,8 @@ data:
   OTEL_SERVICE_NAME: "stayledger-api-staging"
   OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector.observability.svc.cluster.local:4318"
   AI_PROVIDER: "azure_openai"
-  AI_MODEL: "gpt-5.4-mini"
+  # 2026-12-03: single chat model gpt-6-luna (old gpt-5.x deployments deleted on the shared resource).
+  AI_MODEL: "gpt-6-luna"
   # P1B AI worker isolation — ENABLED on staging (worker stayledger-ai-worker is Ready).
   # The API offloads all AI execution to the worker queue and exposes /ai/chat/stream.
   # Rollback: set both "false" + `kubectl scale deploy/stayledger-ai-worker --replicas=0`.
@@ -72,7 +73,7 @@ data:
   AI_EMBEDDING_SYNC: "true"
   AI_RAG_CHUNK_SIZE: "800"
   AI_RAG_CHUNK_OVERLAP: "120"
-  AZURE_OPENAI_DEPLOYMENT: "gpt-5.4-mini"
+  AZURE_OPENAI_DEPLOYMENT: "gpt-6-luna"
   AZURE_OPENAI_API_VERSION: "2026-03-17"
   AZURE_OPENAI_EMBEDDING_DEPLOYMENT: "text-embedding-3-small"
   # AI_REVENUE_ENABLED removed — documented gate with no runtime reader in stayledger-api.
@@ -98,10 +99,10 @@ data:
   AI_OPS_NARRATIVE_LLM: "false"
   FEATURE_AI_OPERATION_BETA: "true"
   AI_OPS_MODEL_ROUTING_ENABLED: "true"
-  AI_OPS_MAIN_MODEL: "gpt-5.4-mini"
-  AI_OPS_ROUTER_MODEL: "gpt-5.4-nano"
-  AI_OPS_FALLBACK_MODEL: "gpt-5.4-mini"
-  AI_OPS_AVAILABLE_MODELS: "gpt-5.4-nano,gpt-5.4-mini"
+  AI_OPS_MAIN_MODEL: "gpt-6-luna"
+  AI_OPS_ROUTER_MODEL: "gpt-6-luna"
+  AI_OPS_FALLBACK_MODEL: "gpt-6-luna"
+  AI_OPS_AVAILABLE_MODELS: "gpt-6-luna"
   # Enabled 2026-08-16: without it, POST /admin/ai/ops/e2e-seed silently
   # no-ops (security-finding.service.ts / ops-incident.service.ts gate on this
   # flag), so ai-saas-ops-security.spec.ts can never see an OPEN finding —
