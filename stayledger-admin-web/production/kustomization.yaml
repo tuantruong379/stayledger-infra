@@ -29,7 +29,9 @@ images:
     # redirected from /invoices into "access restricted"); hub shows only permitted tabs. Jenkins #1 green.
     # a443e14 (release/1.5.9, 2026-12-03): one role vocabulary (vi/en), real release+commit in the
     # sidebar footer, no duplicate user count, non-wrapping badges, leftover i18n strings. Jenkins #3 green.
-    digest: sha256:b9af139be21c440b67ff6295f06bc5798140576ae5209cc4f5f5d5b99ac5da54
+    # e79a9ca (release/1.6.0, 2026-12-03): 4 unused i18n namespaces removed (1,298 keys/locale),
+    # 1,068 vi labels Title Case -> sentence case. Jenkins #1 green.
+    digest: sha256:95e85db779a9408f6ef577035039695ffd5ba2c1a0f61122e655d519c270cd5e
 
 patches:
   # Production uses ClusterIP + Traefik Ingress only (no NodePort).
