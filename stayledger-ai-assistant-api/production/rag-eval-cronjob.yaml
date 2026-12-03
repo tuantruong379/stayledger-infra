@@ -32,7 +32,10 @@ spec:
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1
-  suspend: false
+  # 2026-12-03: suspended by owner -- no real customers yet, the nightly paid eval is not
+  # worth its cost until go-live. Leakage meta (expires 2026-12-19) is not renewed either;
+  # renew it and set this back to false at go-live.
+  suspend: true
   jobTemplate:
     spec:
       activeDeadlineSeconds: 2700
