@@ -23,7 +23,9 @@ images:
     # 64f256b (2026-09-29): prod CSP drops dev storage host; tab h1s -> h2; sharp 0.35.5.
     # 7bd74a4 (2026-09-30): API-key form offers pricing:read (AI catalog sync got 403 on pricing-contract).
     # 610d72b (release/1.5.4, 2026-12-03): next 16.4.6 (Next.js RCE fix) + Trivy dep fixes. Jenkins #1 green.
-    digest: sha256:1ca499ccb03c98c814f4581ebd2d752b41fb2c574f151995605816de92f2c255
+    # 6775e7a (release/1.5.7, 2026-12-03, includes 1.5.5/1.5.6): READ_ONLY can open invoices; invoice
+    # mutations need invoice:issue; no void on PAID; pagination/daily-summary i18n; chart axis. Jenkins #1 green.
+    digest: sha256:600df76df14966108879ac0a28b4b88a56c24e8497fb65bee2a503554c55c1c2
 
 patches:
   # Production uses ClusterIP + Traefik Ingress only (no NodePort).

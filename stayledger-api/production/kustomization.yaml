@@ -23,7 +23,9 @@ images:
     # BFF 5s abort fix (feature dormant here). Live had been 83140d7 (set image; git said 192294f).
     # 802bbdb (release/1.5.3, 2026-12-03): Trivy HIGH/CRITICAL dep fixes, Sonar new-code
     # violations cleared; no schema/migration change vs c9d0e47. Jenkins #2 green.
-    digest: sha256:1ea3f9adb4719ba74f2c1ed4f170ffbe9d6efdbbf514e46104b23457a9494a50
+    # ab36ac5 (release/1.5.4, 2026-12-03): payments summary gross includes refunded/reversed
+    # payments (net revenue had gone negative). No schema/migration change. Jenkins #1 green.
+    digest: sha256:0272d5754d83855422c2b7bcf0bc51e7a50ef2a970bed6b395f81bb69e6ec305
 
 patches:
   # Production uses ClusterIP + Traefik Ingress only (no NodePort).
