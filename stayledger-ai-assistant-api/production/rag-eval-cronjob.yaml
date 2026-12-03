@@ -60,7 +60,7 @@ spec:
             - name: rag-eval
               # Digest tracks the same scoped `kubectl set image` promotions as the API
               # Deployment -- see production/kustomization.yaml's promotion notes.
-              image: putin111/stayledger-ai-assistant-api@sha256:2f5872d06e9f0b8e4be7210532b34bd783ff7a275dda7f1d0b4c0e26313026ed
+              image: putin111/stayledger-ai-assistant-api@sha256:38654148e8b233de9b764b0128164d65827b8f5f6988138ed5bc03e6e274706a
               imagePullPolicy: IfNotPresent
               command: ["/venv/bin/python", "scripts/run_rag_eval.py"]
               args:
@@ -80,8 +80,9 @@ spec:
                 # The file's .meta.json expires 2026-10-10 -- renew it before then or runs block again.
                 - name: RAG_QUALITY_DATASET_PATH
                   value: /app/tests/evals/rag_leakage/staging.v1.jsonl
+                # 2026-12-03: gpt-5.4-mini deployment deleted; gpt-6-luna is the only chat model.
                 - name: RAG_EVAL_JUDGE_MODEL
-                  value: azure/gpt-5.4-mini
+                  value: azure/gpt-6-luna
                 - name: RAG_EVAL_REQUIRE_REVIEWED
                   value: "1"
                 - name: RAG_EVAL_REPORTS_DIR

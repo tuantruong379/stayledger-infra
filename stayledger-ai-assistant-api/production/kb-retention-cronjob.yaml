@@ -48,7 +48,7 @@ spec:
             - name: kb-retention
               # Digest tracks the same scoped `kubectl set image` promotions as the API
               # Deployment -- see production/kustomization.yaml's promotion notes.
-              image: putin111/stayledger-ai-assistant-api@sha256:2f5872d06e9f0b8e4be7210532b34bd783ff7a275dda7f1d0b4c0e26313026ed
+              image: putin111/stayledger-ai-assistant-api@sha256:38654148e8b233de9b764b0128164d65827b8f5f6988138ed5bc03e6e274706a
               imagePullPolicy: IfNotPresent
               command: ["/venv/bin/python", "scripts/kb_retention_purge.py"]
               envFrom:
