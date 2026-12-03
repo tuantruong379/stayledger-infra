@@ -61,6 +61,9 @@ data:
   # Foundry-style (*.services.ai.azure.com -> /openai/v1), which ignores it, so this is a latent fix:
   # "2026-03-17" 404s on the classic route; 2024-12-01-preview..2025-04-01-preview return 200 there.
   AZURE_OPENAI_API_VERSION: "2025-04-01-preview"
+  # 2026-12-03: gpt-6-luna 400s on function tools unless reasoning_effort is "none"; the
+  # copilot always sends tools ("AI tạm thời không khả dụng"). Read by stayledger-api >= 1.5.6.
+  AZURE_OPENAI_REASONING_EFFORT: "none"
   AZURE_OPENAI_EMBEDDING_DEPLOYMENT: "text-embedding-3-small"
   # AI_REVENUE_ENABLED removed — documented gate with no runtime reader in stayledger-api.
   AI_REVENUE_NARRATIVE_LLM: "false"
