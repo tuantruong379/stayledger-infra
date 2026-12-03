@@ -141,7 +141,12 @@ patches:
 # registry (`ErrImagePull` / `NotFound`, confirmed 2026-08-17) — stale/never
 # actually published. Match post-base-transform image names, then remap to
 # published repos.
+#
+# Promotion 2026-12-03: release/1.8.5 @ 660386e (gpt-6-luna capabilities, real APITimeoutError,
+# Sonar cleanup; no migrations since 949f2a8). AI tier scaled back up from 0. Rolled by applying
+# only the rendered app-tier Deployments/CronJobs with `kubectl apply -f` (apply -k still unsafe,
+# see C-01; `set image` is blocked as drift).
 images:
   - name: putin111/stayledger-ai-assistant-api
     newName: putin111/stayledger-ai-assistant-api
-    digest: sha256:2f5872d06e9f0b8e4be7210532b34bd783ff7a275dda7f1d0b4c0e26313026ed
+    digest: sha256:38654148e8b233de9b764b0128164d65827b8f5f6988138ed5bc03e6e274706a

@@ -41,10 +41,12 @@ data:
   # already runs -- this deploy changes attribution, not the model. Apply this
   # ConfigMap before rolling the enforcing image; see the runbook in
   # stayledger-ai-assistant-api/docs/reviews/ai-architecture-cost-review-20260918.md.
-  # Luna is NOT wired in: latency-probe it first (the gpt-5.4-nano lesson).
-  LLM_PROFILE_SIMPLE_DEPLOYMENT: "gpt-5.4-mini"
-  LLM_PROFILE_REASONING_DEPLOYMENT: "gpt-5.4-mini"
-  LLM_TIER_BATCH_DEPLOYMENT: "gpt-5.4-mini"
+  # 2026-12-03: owner moved the resource to one chat deployment, gpt-6-luna, and deleted
+  # gpt-5.4-mini/-nano and gpt-5.6-luna. Probed: ~0.8-1.2s for short prompts; requires
+  # max_completion_tokens, temperature locked to 1 (handled by capabilities_for, ai-api 1.8.5).
+  LLM_PROFILE_SIMPLE_DEPLOYMENT: "gpt-6-luna"
+  LLM_PROFILE_REASONING_DEPLOYMENT: "gpt-6-luna"
+  LLM_TIER_BATCH_DEPLOYMENT: "gpt-6-luna"
   # Eval controls. Production has no rag-eval-worker Deployment live today; these
   # bound any operator-run scripts/run_rag_eval.py from a pod.
   RAG_EVAL_WORKER_MODE: "sample"

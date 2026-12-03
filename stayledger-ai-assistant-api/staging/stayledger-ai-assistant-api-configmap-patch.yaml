@@ -52,7 +52,8 @@ data:
   # Unset -> falls back to AZURE_OPENAI_DEPLOYMENT (gpt-5.4-mini).
   AZURE_OPENAI_ENDPOINT: "https://stayledger-resource.services.ai.azure.com"
   AZURE_OPENAI_API_VERSION: "2024-12-01-preview"
-  AZURE_OPENAI_DEPLOYMENT: "gpt-5.4-mini"
+  # 2026-12-03: single chat model gpt-6-luna (old gpt-5.x deployments deleted on the shared resource).
+  AZURE_OPENAI_DEPLOYMENT: "gpt-6-luna"
   AZURE_OPENAI_EMBEDDING_DEPLOYMENT: "text-embedding-3-small"
   # --- Platform Model Router profiles (2026-09-18) -------------------------
   # The router FAILS CLOSED on an unconfigured profile: no more silent fallback
@@ -79,12 +80,12 @@ data:
   # because they have no per-operation timeout override (unlike the two above)
   # and run sequentially inside a guest turn; they stay on gpt-5.4-mini,
   # unaffected by this change. Rollback: revert this one line to "gpt-5.4-mini".
-  LLM_PROFILE_SIMPLE_DEPLOYMENT: "gpt-5.6-luna"
-  LLM_PROFILE_REASONING_DEPLOYMENT: "gpt-5.4-mini"
+  LLM_PROFILE_SIMPLE_DEPLOYMENT: "gpt-6-luna"
+  LLM_PROFILE_REASONING_DEPLOYMENT: "gpt-6-luna"
   # Offline/admin KB jobs and the RAG eval judge. The judge used to bypass the
   # router and read AZURE_OPENAI_DEPLOYMENT directly; it now resolves here and is
   # attributed as operation=rag_eval_judge, traffic_class=eval.
-  LLM_TIER_BATCH_DEPLOYMENT: "gpt-5.4-mini"
+  LLM_TIER_BATCH_DEPLOYMENT: "gpt-6-luna"
   # --- Eval cost controls (2026-09-18) ---------------------------------------
   # A full golden-set run was ~580 uncapped reasoning-class calls with no budget,
   # and the harness had no mode; several such runs were the 2026-09 gpt-5.4-mini

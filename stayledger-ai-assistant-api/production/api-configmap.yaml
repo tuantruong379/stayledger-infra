@@ -75,9 +75,11 @@ data:
   LLM_OPERATION_RAG_ANSWER_TIMEOUT_S: '6'
   LLM_OPERATION_RAG_TRANSLATE_MAX_TOKENS: '96'
   LLM_OPERATION_RAG_TRANSLATE_TIMEOUT_S: '2'
-  LLM_PROFILE_REASONING_DEPLOYMENT: gpt-5.4-mini
-  LLM_PROFILE_SIMPLE_DEPLOYMENT: gpt-5.4-mini
-  LLM_TIER_BATCH_DEPLOYMENT: gpt-5.4-mini
+  # 2026-12-03: single chat model gpt-6-luna (gpt-5.4-mini/-nano/5.6-luna deleted on the resource).
+  # Needs an image with release/1.8.5 capabilities_for (max_completion_tokens + temperature lock).
+  LLM_PROFILE_REASONING_DEPLOYMENT: gpt-6-luna
+  LLM_PROFILE_SIMPLE_DEPLOYMENT: gpt-6-luna
+  LLM_TIER_BATCH_DEPLOYMENT: gpt-6-luna
   LLM_TIER_PROBE_MODE: strict
   LOG_AI_PROMPT_MAX_CHARS: '6000'
   LOG_AI_RESPONSE_MAX_CHARS: '2000'

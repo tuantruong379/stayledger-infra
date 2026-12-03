@@ -39,4 +39,7 @@ images:
     # 2026-09-28: fd4ed63 (security headers: HSTS, X-Frame-Options, nosniff, referrer,
     # permissions, CSP frame-ancestors), set image on container "frontend".
     # 2026-10-19: a8a4e8c (clean up legacy token no-ops and align knip entry).
-    digest: sha256:3a6a78aae906bb948f378c68687ef9d992dd340518af83c380500e1e00bda975
+    # 2026-12-03: 1033249 (release/1.1.8, next 16.4.6 -- live a8a4e8c ran the vulnerable 16.3.8).
+    # Rolled by applying only the rendered Deployment (`kubectl apply -f`), since apply -k here
+    # would still add the duplicate Ingress and `set image` is blocked as drift.
+    digest: sha256:50e6ee73119faa382c82141952c2135d2cd9111ab9191deefd201d06d0274e27
