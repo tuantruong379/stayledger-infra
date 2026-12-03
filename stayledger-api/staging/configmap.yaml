@@ -74,7 +74,9 @@ data:
   AI_RAG_CHUNK_SIZE: "800"
   AI_RAG_CHUNK_OVERLAP: "120"
   AZURE_OPENAI_DEPLOYMENT: "gpt-6-luna"
-  AZURE_OPENAI_API_VERSION: "2026-03-17"
+  # 2026-12-03: "2026-03-17" 404s on the classic deployments URL (Foundry /openai/v1 ignores it);
+  # see production/configmap.yaml.
+  AZURE_OPENAI_API_VERSION: "2025-04-01-preview"
   AZURE_OPENAI_EMBEDDING_DEPLOYMENT: "text-embedding-3-small"
   # AI_REVENUE_ENABLED removed — documented gate with no runtime reader in stayledger-api.
   AI_REVENUE_NARRATIVE_LLM: "false"
