@@ -22,7 +22,8 @@ images:
     # 53f5ddb (2026-09-29): availability tab title h1 -> h2.
     # 64f256b (2026-09-29): prod CSP drops dev storage host; tab h1s -> h2; sharp 0.35.5.
     # 7bd74a4 (2026-09-30): API-key form offers pricing:read (AI catalog sync got 403 on pricing-contract).
-    digest: sha256:e8afaee09609c2ef542255fdd30c03a37dc7f58223863c8ec989e073b8e0844e
+    # 610d72b (release/1.5.4, 2026-12-03): next 16.4.6 (Next.js RCE fix) + Trivy dep fixes. Jenkins #1 green.
+    digest: sha256:1ca499ccb03c98c814f4581ebd2d752b41fb2c574f151995605816de92f2c255
 
 patches:
   # Production uses ClusterIP + Traefik Ingress only (no NodePort).
