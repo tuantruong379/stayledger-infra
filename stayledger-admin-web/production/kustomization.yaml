@@ -27,7 +27,9 @@ images:
     # mutations need invoice:issue; no void on PAID; pagination/daily-summary i18n; chart axis. Jenkins #1 green.
     # 5d1b3c8 (release/1.5.8, 2026-12-03): Finance hub opens for invoice-only readers (READ_ONLY was
     # redirected from /invoices into "access restricted"); hub shows only permitted tabs. Jenkins #1 green.
-    digest: sha256:30669eef1616dda74c0eb50f6195bdbb1760ee212a1d02dd45b7249970ef48b6
+    # a443e14 (release/1.5.9, 2026-12-03): one role vocabulary (vi/en), real release+commit in the
+    # sidebar footer, no duplicate user count, non-wrapping badges, leftover i18n strings. Jenkins #3 green.
+    digest: sha256:b9af139be21c440b67ff6295f06bc5798140576ae5209cc4f5f5d5b99ac5da54
 
 patches:
   # Production uses ClusterIP + Traefik Ingress only (no NodePort).
