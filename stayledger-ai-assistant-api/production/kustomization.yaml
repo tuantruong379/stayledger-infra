@@ -146,7 +146,12 @@ patches:
 # Sonar cleanup; no migrations since 949f2a8). AI tier scaled back up from 0. Rolled by applying
 # only the rendered app-tier Deployments/CronJobs with `kubectl apply -f` (apply -k still unsafe,
 # see C-01; `set image` is blocked as drift).
+#
+# Promotion 2026-12-03 (same day): release/1.8.6 @ b936f22 -- reasoning_effort=none on gpt-6-luna
+# tool calls (Azure 400s function tools otherwise; staff tool selection). Same rendered-object
+# apply -f of the app-tier Deployments + kb-retention / rag-eval (still suspended) CronJobs.
+# Previous digest: sha256:38654148e8b233de9b764b0128164d65827b8f5f6988138ed5bc03e6e274706a
 images:
   - name: putin111/stayledger-ai-assistant-api
     newName: putin111/stayledger-ai-assistant-api
-    digest: sha256:38654148e8b233de9b764b0128164d65827b8f5f6988138ed5bc03e6e274706a
+    digest: sha256:e7ba13cc00ba4379ecc8e9813113285bbc8cf43e0b53ec9e193161e1dd6b31fa
