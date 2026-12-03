@@ -25,7 +25,9 @@ images:
     # violations cleared; no schema/migration change vs c9d0e47. Jenkins #2 green.
     # ab36ac5 (release/1.5.4, 2026-12-03): payments summary gross includes refunded/reversed
     # payments (net revenue had gone negative). No schema/migration change. Jenkins #1 green.
-    digest: sha256:0272d5754d83855422c2b7bcf0bc51e7a50ef2a970bed6b395f81bb69e6ec305
+    # 4ae1f78 (release/1.5.5, 2026-12-03): /auth/profile returns the effective permissions, so the
+    # admin UI stops guessing from the enum role (READ_ONLY was blocked from invoices). No migration.
+    digest: sha256:e6059da25da385327343d23680c2b30823335ec10280a4fdda01eeeee7489cfb
 
 patches:
   # Production uses ClusterIP + Traefik Ingress only (no NodePort).
