@@ -29,7 +29,10 @@ images:
     # admin UI stops guessing from the enum role (READ_ONLY was blocked from invoices). No migration.
     # c32c007 (release/1.5.6, 2026-12-03): AZURE_OPENAI_REASONING_EFFORT sent to Azure; with the
     # ConfigMap's "none" the gpt-6-luna copilot stops 400ing on function tools. No migration.
-    digest: sha256:5cf6ab38ef7f83ade347dbb7f2125e549028e4f04499c1063ca5595469ff0f63
+    # a6e7e82 (release/1.5.7, 2026-12-04): copilot chat DTO validates roles (user/assistant only)
+    # and sizes; the property chat route's Omit<> body had skipped validation entirely (B-04).
+    # No migration. Jenkins #1 green.
+    digest: sha256:24ef4727479ead72357a96a220b00830492233abecf4c306f5d372b3c7117ed4
 
 patches:
   # Production uses ClusterIP + Traefik Ingress only (no NodePort).
