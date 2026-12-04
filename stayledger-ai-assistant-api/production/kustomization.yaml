@@ -151,7 +151,13 @@ patches:
 # tool calls (Azure 400s function tools otherwise; staff tool selection). Same rendered-object
 # apply -f of the app-tier Deployments + kb-retention / rag-eval (still suspended) CronJobs.
 # Previous digest: sha256:38654148e8b233de9b764b0128164d65827b8f5f6988138ed5bc03e6e274706a
+#
+# Promotion 2026-12-04: release/1.8.7 @ 858deb6 -- reasoning_effort=none for guest-facing
+# operations on gpt-6-luna (the 12-03 eval logged provider timeouts on rag_translate /
+# rag_answer: deadlines and token caps were sized for non-reasoning gpt-5.4-mini). Batch ops
+# keep the model default; LLM_OPERATION_<OP>_REASONING_EFFORT overrides. Same rendered apply -f.
+# Previous digest: sha256:e7ba13cc00ba4379ecc8e9813113285bbc8cf43e0b53ec9e193161e1dd6b31fa
 images:
   - name: putin111/stayledger-ai-assistant-api
     newName: putin111/stayledger-ai-assistant-api
-    digest: sha256:e7ba13cc00ba4379ecc8e9813113285bbc8cf43e0b53ec9e193161e1dd6b31fa
+    digest: sha256:892f207a087b450277ab2bdda64cf324840ce669b9100ad242a1cd46e99aae1a
