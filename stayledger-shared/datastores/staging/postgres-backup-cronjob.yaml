@@ -127,7 +127,10 @@ data:
     fi
 
     export PGPASSWORD="${POSTGRES_PASSWORD}"
-    pg_dump -h "${DB_HOST}" -p "${DB_PORT}" -U "${POSTGRES_USER}" -d "${DB_NAME}" -Fc -f "${DUMP_FILE}"
+    # Write to .partial, then rename (atomic on the same PVC), so the off-node job never
+    # uploads a half-written dump (seen on production 2026-12-04).
+    pg_dump -h "${DB_HOST}" -p "${DB_PORT}" -U "${POSTGRES_USER}" -d "${DB_NAME}" -Fc -f "${DUMP_FILE}.partial"
+    mv -f "${DUMP_FILE}.partial" "${DUMP_FILE}"
 
     find "${BACKUP_DIR}" -name "stayledger_*.dump" -mtime +"${RETENTION_DAYS}" -print -delete || true
     echo "[backup] Finished at $(date -u +%Y-%m-%dT%H:%M:%SZ)"

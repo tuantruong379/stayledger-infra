@@ -26,6 +26,10 @@ spec:
         - name: postgres-exporter
           image: prometheuscommunity/postgres-exporter:v0.15.0
           env:
+            # DSN user is `metrics_exporter` (LOGIN, member of pg_monitor only, CONNECTION LIMIT 3),
+            # created 2026-12-04 (A-04). It used the `stayledger` superuser before, and that
+            # password was rotated on 2026-08-18 without updating this Secret, so pg_up stayed 0.
+            # The Secret's source is gitignored: secrets/production/postgres-exporter-secret-metrics.yaml.
             - name: DATA_SOURCE_NAME
               valueFrom:
                 secretKeyRef:
@@ -35,9 +39,10 @@ spec:
             - containerPort: 9187
               name: metrics
           # Meet observability LimitRange mins (50m CPU / 64Mi memory).
+          # 192Mi: 11 restarts at 128Mi, the last one OOMKilled (2026-12-04, A-04).
           resources:
             requests: { cpu: 50m, memory: 64Mi }
-            limits:   { cpu: 100m, memory: 128Mi }
+            limits:   { cpu: 100m, memory: 192Mi }
 
 ---
 apiVersion: v1

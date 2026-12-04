@@ -336,10 +336,30 @@ spec:
     - name: stayledger.database
       interval: 30s
       rules:
-        - alert: PostgresConnectionHigh
+        # A-04 (2026-12-04): the PMS exporter's DSN password was stale from 2026-08-18 to
+        # 2026-12-04, so pg_up stayed 0 and nothing fired. The StayLedger prefix routes it to email.
+        # The PMS exporter's series carry no namespace label on production (annotation scrape),
+        # so select it as "not the AI exporter".
+        - alert: StayLedgerPostgresDown
           expr: |
-            sum(pg_stat_activity_count{job="postgres-exporter",datname="stayledger_staging"})
-            / clamp_min(max(pg_settings_max_connections{job="postgres-exporter"}), 1)
+            (pg_up{job="postgres-exporter",namespace!="stayledger-ai-assistant"} == 0)
+            or (up{job="postgres-exporter",namespace!="stayledger-ai-assistant"} == 0)
+            or absent(up{job="postgres-exporter",namespace!="stayledger-ai-assistant"})
+          for: 10m
+          labels:
+            severity: critical
+            team: platform
+          annotations:
+            summary: "PMS Postgres is not observable (pg_up=0 or exporter down)"
+            description: "postgres-exporter cannot query the PMS database. Check its logs for auth errors; the DSN user is metrics_exporter (Secret observability/postgres-exporter-secret)."
+            runbook_url: "https://wiki.internal/runbooks/stayledger/PostgresDown"
+            dashboard_url: "http://10.89.1.40:30030/d/stayledger-database"
+
+        - alert: PostgresConnectionHigh
+          # datname covered production (stayledger) only since 2026-12-04; it was staging-only.
+          expr: |
+            sum(pg_stat_activity_count{job="postgres-exporter",datname=~"stayledger|stayledger_staging"})
+            / clamp_min(max(pg_settings_max_connections{job="postgres-exporter",namespace!="stayledger-ai-assistant"}), 1)
             > 0.80
           for: 5m
           labels:

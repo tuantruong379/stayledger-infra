@@ -47,13 +47,16 @@ data:
     fi
 
     export PGPASSWORD="${POSTGRES_PASSWORD}"
+    # Write to .partial, then rename (atomic on the same PVC), so postgres-backup-offnode never
+    # uploads a half-written dump (seen on the PMS production backup 2026-12-04).
     pg_dump \
       -h "${DB_HOST}" \
       -p "${DB_PORT}" \
       -U "${POSTGRES_USER}" \
       -d "${DB_NAME}" \
       -Fc \
-      -f "${DUMP_FILE}"
+      -f "${DUMP_FILE}.partial"
+    mv -f "${DUMP_FILE}.partial" "${DUMP_FILE}"
 
     echo "[backup] Dump written: ${DUMP_FILE} ($(du -sh "${DUMP_FILE}" | cut -f1))"
 

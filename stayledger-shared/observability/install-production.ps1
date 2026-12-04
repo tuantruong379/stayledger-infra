@@ -87,13 +87,14 @@ foreach ($ns in @('observability', 'stayledger')) {
 }
 
 Write-Host "`n=== Postgres exporter DSN secret ===" -ForegroundColor Cyan
-$pgPassB64 = kubectl --context=$ctx get secret stayledger-secrets -n stayledger -o jsonpath='{.data.postgres-password}'
-$pgPass = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($pgPassB64))
-$enc = [Uri]::EscapeDataString($pgPass)
-$dsn = "postgresql://stayledger:${enc}@stayledger-postgres.stayledger.svc.cluster.local:5432/stayledger?sslmode=disable"
-kubectl --context=$ctx -n observability create secret generic postgres-exporter-secret `
-  --from-literal=data-source-name=$dsn `
-  --dry-run=client -o yaml | kubectl --context=$ctx apply -f -
+# A-04 (2026-12-04): the exporter logs in as `metrics_exporter` (member of pg_monitor only),
+# not the `stayledger` superuser. Copying the superuser password here broke silently when it
+# was rotated (pg_up=0 for months). The Secret is applied from the gitignored
+# secrets/production/postgres-exporter-secret-metrics.yaml; this script only checks it exists.
+$pgExporterSecret = kubectl --context=$ctx -n observability get secret postgres-exporter-secret -o name 2>$null
+if (-not $pgExporterSecret) {
+  throw 'observability/postgres-exporter-secret missing: create role metrics_exporter (GRANT pg_monitor) and apply secrets/production/postgres-exporter-secret-metrics.yaml'
+}
 
 Write-Host "`n=== PgBouncer exporter secret (OBS-03) ===" -ForegroundColor Cyan
 # Prefer an existing pgbouncer_exporter password from stayledger-pgbouncer-secret if present;
