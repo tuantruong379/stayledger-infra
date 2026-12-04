@@ -162,7 +162,12 @@ patches:
 # LOG_JSON so rag-eval job logs carry operation/model/reason fields; rag-eval CronJob drops
 # the legacy RAG_EVAL_JUDGE_MODEL env (router ignored it with a warning). Same rendered apply -f.
 # Previous digest: sha256:892f207a087b450277ab2bdda64cf324840ce669b9100ad242a1cd46e99aae1a
+#
+# Promotion 2026-12-04 (same day): release/1.8.9 @ c7e485a -- tenant_llm_provider_call_failed
+# logs now carry error_class / provider_error_code / redacted error_detail, to diagnose the
+# rag_answer 400 on gpt-6-luna seen in the 1.8.8 verification eval. Same rendered apply -f.
+# Previous digest: sha256:939b90e0b91262d1dc0e5d23d5d2056847abfda30d1277c45379c6d45efe0e96
 images:
   - name: putin111/stayledger-ai-assistant-api
     newName: putin111/stayledger-ai-assistant-api
-    digest: sha256:939b90e0b91262d1dc0e5d23d5d2056847abfda30d1277c45379c6d45efe0e96
+    digest: sha256:e24cdead6c2803c3026b28414a3f6cb4ffb39a09eb373e064732d472c443f739
