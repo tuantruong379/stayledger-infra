@@ -173,7 +173,13 @@ patches:
 # routed luna call (top_p checked against top-level reasoning_effort only); the fallback
 # answered. Same rendered apply -f.
 # Previous digest: sha256:e24cdead6c2803c3026b28414a3f6cb4ffb39a09eb373e064732d472c443f739
+#
+# Promotion 2026-12-04 (same day): release/1.9.1 @ 3d722d9 -- litellm pinned ==1.112.1 (the
+# version the image already resolved), LiteLLM "Provider List" stdout banners off (cost lookup
+# on Azure's versioned model name; recorded costs unchanged), real-library contract tests.
+# Same rendered apply -f.
+# Previous digest: sha256:38cd65fac68ce537c07c1fcdacb718cbff63a84dfb3c1635d2beace972e4b6ec
 images:
   - name: putin111/stayledger-ai-assistant-api
     newName: putin111/stayledger-ai-assistant-api
-    digest: sha256:38cd65fac68ce537c07c1fcdacb718cbff63a84dfb3c1635d2beace972e4b6ec
+    digest: sha256:3042941d27f6b29855905d9abbf42d367cfd139633705f275437766e0322a759
