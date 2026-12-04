@@ -63,7 +63,7 @@ spec:
             - name: rag-eval
               # Digest tracks the same scoped `kubectl set image` promotions as the API
               # Deployment -- see production/kustomization.yaml's promotion notes.
-              image: putin111/stayledger-ai-assistant-api@sha256:3042941d27f6b29855905d9abbf42d367cfd139633705f275437766e0322a759
+              image: putin111/stayledger-ai-assistant-api@sha256:1bed2ffb06645bcd1fbd1d577b61f0f05492012c1913e98be279acc1f63c2a86
               imagePullPolicy: IfNotPresent
               command: ["/venv/bin/python", "scripts/run_rag_eval.py"]
               args:
