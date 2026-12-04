@@ -157,7 +157,12 @@ patches:
 # rag_answer: deadlines and token caps were sized for non-reasoning gpt-5.4-mini). Batch ops
 # keep the model default; LLM_OPERATION_<OP>_REASONING_EFFORT overrides. Same rendered apply -f.
 # Previous digest: sha256:e7ba13cc00ba4379ecc8e9813113285bbc8cf43e0b53ec9e193161e1dd6b31fa
+#
+# Promotion 2026-12-04 (same day): release/1.8.8 @ a6d54be -- scripts/run_rag_eval.py honours
+# LOG_JSON so rag-eval job logs carry operation/model/reason fields; rag-eval CronJob drops
+# the legacy RAG_EVAL_JUDGE_MODEL env (router ignored it with a warning). Same rendered apply -f.
+# Previous digest: sha256:892f207a087b450277ab2bdda64cf324840ce669b9100ad242a1cd46e99aae1a
 images:
   - name: putin111/stayledger-ai-assistant-api
     newName: putin111/stayledger-ai-assistant-api
-    digest: sha256:892f207a087b450277ab2bdda64cf324840ce669b9100ad242a1cd46e99aae1a
+    digest: sha256:939b90e0b91262d1dc0e5d23d5d2056847abfda30d1277c45379c6d45efe0e96
