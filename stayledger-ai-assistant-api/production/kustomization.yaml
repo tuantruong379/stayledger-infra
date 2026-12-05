@@ -185,7 +185,14 @@ patches:
 # fall back to stale BILLING_USD_PER_1K_* rates, ~1.9x). Applied together with the
 # production/api-configmap.yaml billing fallback update. Same rendered apply -f.
 # Previous digest: sha256:3042941d27f6b29855905d9abbf42d367cfd139633705f275437766e0322a759
+#
+# Promotion 2026-12-05: release/1.9.3 @ 0d872a7 -- B-01: tenant RLS GUCs bound transaction-locally
+# (PgBouncer here runs pool_mode=transaction; session GUCs crossed tenants: 141/600 foreign reads
+# reproduced on 1.9.2, 0 on 1.9.3) + Zalo webhook verifies the documented X-ZEvent-Signature
+# header. Staging unreachable, so production direct. Same rendered apply -f of the 10 app-tier
+# Deployments + kb-retention / rag-eval (still suspended) CronJobs.
+# Previous digest: sha256:1bed2ffb06645bcd1fbd1d577b61f0f05492012c1913e98be279acc1f63c2a86
 images:
   - name: putin111/stayledger-ai-assistant-api
     newName: putin111/stayledger-ai-assistant-api
-    digest: sha256:1bed2ffb06645bcd1fbd1d577b61f0f05492012c1913e98be279acc1f63c2a86
+    digest: sha256:c99d125d4cdd5377eebaff7bda9e8f3f3529b5ce557499fa3aedf3f4287130ab

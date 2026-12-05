@@ -1,12 +1,13 @@
 # Single-node production sizing for stayledger k3s cluster.
-# Keep API/frontend at 1 replica baseline: node CPU requests are tight with PMS + observability.
+# API baseline = the HPA minReplicas below (2). A lower value here made every rendered
+# `apply -f` scale the api to 1 pod until the HPA scaled it back (2026-12-05).
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: stayledger-ai-assistant-api
   namespace: stayledger-ai-assistant
 spec:
-  replicas: 1
+  replicas: 2
 
 ---
 apiVersion: apps/v1
