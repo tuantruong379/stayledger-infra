@@ -7,8 +7,8 @@
 # - Scrape only stayledger + observability namespaces
 # - Production API metrics auth via stayledger-metrics-auth secret
 
-# Helm release state (2026-12-05): revision 6 was a `helm upgrade --reuse-values` that set only
-# the node-exporter and prometheus resources below. The externalLabels,
+# Helm release state (2026-12-05): revisions 6 and 7 were `helm upgrade --reuse-values` runs that
+# set only the node-exporter resources/env and the prometheus resources below. The externalLabels,
 # additionalAlertRelabelConfigs and alertmanagerConfigMatcherStrategy in this file are live on the
 # Prometheus/Alertmanager CRs (patched outside Helm), but not in the release's stored values.
 # A full install-production.ps1 run brings Helm in line with no CR change.
@@ -22,9 +22,14 @@ defaultRules:
 prometheus-node-exporter:
   # No resources were set, so pods got the observability LimitRange default (200m limit) and
   # were throttled in 44% of CFS periods. Requests match that default (no scheduling change).
+  # A 500m limit alone still left 39% throttled: Go ran on all 8 node cores during each scrape
+  # and used up the CFS quota within milliseconds. GOMAXPROCS=1 under a 1-CPU limit cannot
+  # exceed the quota (rev 7).
+  env:
+    GOMAXPROCS: "1"
   resources:
     requests: { cpu: 100m, memory: 128Mi }
-    limits:   { cpu: 500m, memory: 256Mi }
+    limits:   { cpu: "1", memory: 256Mi }
 
 kube-state-metrics:
   revisionHistoryLimit: 3
