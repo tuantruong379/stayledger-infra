@@ -7,7 +7,33 @@
 # - Scrape only stayledger + observability namespaces
 # - Production API metrics auth via stayledger-metrics-auth secret
 
+# Helm release state (2026-12-05): revision 6 was a `helm upgrade --reuse-values` that set only
+# the node-exporter and prometheus resources below. The externalLabels,
+# additionalAlertRelabelConfigs and alertmanagerConfigMatcherStrategy in this file are live on the
+# Prometheus/Alertmanager CRs (patched outside Helm), but not in the release's stored values.
+# A full install-production.ps1 run brings Helm in line with no CR change.
+
+# Live since 2026-11-19: the node cannot reach NTP (the provider drops UDP 123, see
+# docs/production-node.md), so this rule could only ever fire.
+defaultRules:
+  disabled:
+    NodeClockNotSynchronising: true
+
+prometheus-node-exporter:
+  # No resources were set, so pods got the observability LimitRange default (200m limit) and
+  # were throttled in 44% of CFS periods. Requests match that default (no scheduling change).
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits:   { cpu: 500m, memory: 256Mi }
+
+kube-state-metrics:
+  revisionHistoryLimit: 3
+
+prometheusOperator:
+  revisionHistoryLimit: 3
+
 grafana:
+  revisionHistoryLimit: 3
   service:
     type: ClusterIP
   persistence:
@@ -30,9 +56,11 @@ prometheus:
     additionalAlertRelabelConfigs:
       name: stayledger-alert-relabel
       key: config.yaml
+    # CPU limit 1 (LimitRange max) since 2026-12-05: at 500m, rule-evaluation bursts were
+    # throttled in 32% of CFS periods (CPUThrottlingHigh); average use is ~0.15 core.
     resources:
       requests: { cpu: 150m, memory: 768Mi }
-      limits:   { cpu: 500m, memory: 1536Mi }
+      limits:   { cpu: "1", memory: 1536Mi }
     storageSpec:
       volumeClaimTemplate:
         spec:
