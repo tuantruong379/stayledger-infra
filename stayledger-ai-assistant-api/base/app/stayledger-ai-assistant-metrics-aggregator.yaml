@@ -97,12 +97,14 @@ spec:
                 name: stayledger-ai-assistant-metrics-aggregator-config
             - secretRef:
                 name: stayledger-ai-assistant-api-secrets   # provides HOTEL_OPS_DSN
+          # CPU limit 500m: ~2m average, but bursts were throttled in 31% of CFS periods
+          # at 250m (CPUThrottlingHigh, 2026-12-05). Limits do not affect scheduling.
           resources:
             requests:
               cpu: "50m"
               memory: "128Mi"
             limits:
-              cpu: "250m"
+              cpu: "500m"
               memory: "256Mi"
           startupProbe:
             exec:

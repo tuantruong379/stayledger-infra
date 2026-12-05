@@ -27,17 +27,27 @@ spec:
   replicas: 1
 
 ---
-# Baseline 1 replica; HPA can add one more under load after CPU requests were
-# lowered (api 200m / workers 250m). max=2 stays within single-node budget and
-# still leaves headroom for nightly backup Jobs (~120–200m).
+# 2026-12-05 (P3-5): CPU-only, min 2 / max 3. Each pod idles at ~695Mi of its 768Mi
+# memory request (90%), and that baseline does not fall when pods are added, so the old
+# 80% memory target pinned the HPA at max=2 for good (KubeHpaMaxedOut). Two replicas is
+# what production really ran, so min=2 changes nothing live. A 3rd pod only starts above
+# 70% CPU (140m/pod; idle is ~8m) and fits the node: requests 91%->94% CPU, 86%->89% memory.
+# The metrics list has no merge key, so this list replaces the base one entirely.
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: stayledger-ai-assistant-api
   namespace: stayledger-ai-assistant
 spec:
-  minReplicas: 1
-  maxReplicas: 2
+  minReplicas: 2
+  maxReplicas: 3
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
 
 ---
 # Workers stay max=1 — a 2nd channel/webhook pod still risks starving PMS backups.

@@ -40,9 +40,11 @@ spec:
               name: metrics
           # Meet observability LimitRange mins (50m CPU / 64Mi memory).
           # 192Mi: 11 restarts at 128Mi, the last one OOMKilled (2026-12-04, A-04).
+          # CPU limit 500m: average use is ~2m, but scrape bursts were throttled in 70% of
+          # CFS periods at 100m (CPUThrottlingHigh, 2026-12-05). Limits do not affect scheduling.
           resources:
             requests: { cpu: 50m, memory: 64Mi }
-            limits:   { cpu: 100m, memory: 192Mi }
+            limits:   { cpu: 500m, memory: 192Mi }
 
 ---
 apiVersion: v1
@@ -102,9 +104,11 @@ spec:
             - containerPort: 9121
               name: metrics
           # Meet observability LimitRange mins (50m CPU / 64Mi memory).
+          # CPU limit 500m: ~2m average, but scrape bursts were throttled in 69% of CFS
+          # periods at 100m (CPUThrottlingHigh, 2026-12-05).
           resources:
             requests: { cpu: 50m, memory: 64Mi }
-            limits:   { cpu: 100m, memory: 128Mi }
+            limits:   { cpu: 500m, memory: 128Mi }
 
 ---
 apiVersion: v1

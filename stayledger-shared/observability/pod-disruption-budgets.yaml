@@ -13,9 +13,12 @@ metadata:
     app.kubernetes.io/part-of: stayledger-observability
 spec:
   minAvailable: 1
+  # The Loki Helm chart labels pods app.kubernetes.io/*, never `app`; the old `app: loki`
+  # selector matched 0 pods and kept KubePdbNotEnoughHealthyPods firing (fixed 2026-12-05).
   selector:
     matchLabels:
-      app: loki
+      app.kubernetes.io/name: loki
+      app.kubernetes.io/component: single-binary
 
 ---
 apiVersion: policy/v1

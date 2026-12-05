@@ -46,12 +46,14 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
+          # CPU limit 500m: ~6m average, but scrape bursts were throttled in 42% of CFS
+          # periods at 200m (CPUThrottlingHigh, 2026-12-05). Limits do not affect scheduling.
           resources:
             requests:
               cpu: 25m
               memory: 64Mi
             limits:
-              cpu: 200m
+              cpu: 500m
               memory: 256Mi
           # /metrics triggers a live Redis INFO scrape; under load that can exceed 1s.
           # Historical restart loops (exit 0 / SIGTERM) matched kubelet liveness kills with
