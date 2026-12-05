@@ -83,8 +83,8 @@ spec:
                 # The file's .meta.json expires 2026-10-10 -- renew it before then or runs block again.
                 - name: RAG_QUALITY_DATASET_PATH
                   value: /app/tests/evals/rag_leakage/staging.v1.jsonl
-                # No RAG_EVAL_JUDGE_MODEL: the model router prefers LLM_TIER_BATCH_DEPLOYMENT
-                # (ConfigMap, gpt-6-luna) and only logs model_router_legacy_env_ignored for it.
+                # No RAG_EVAL_JUDGE_MODEL: the judge resolves through the model router to
+                # LLM_CHAT_DEPLOYMENT (ConfigMap, gpt-6-luna); ai-api 1.9.4 ignores that var.
                 - name: RAG_EVAL_REQUIRE_REVIEWED
                   value: "1"
                 - name: RAG_EVAL_REPORTS_DIR

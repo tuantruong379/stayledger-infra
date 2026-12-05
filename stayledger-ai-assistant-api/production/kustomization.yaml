@@ -192,7 +192,15 @@ patches:
 # header. Staging unreachable, so production direct. Same rendered apply -f of the 10 app-tier
 # Deployments + kb-retention / rag-eval (still suspended) CronJobs.
 # Previous digest: sha256:1bed2ffb06645bcd1fbd1d577b61f0f05492012c1913e98be279acc1f63c2a86
+#
+# Promotion 2026-12-05: release/1.9.4 @ edd324f -- AI plan Phase 1: one chat model plus
+# embeddings (LLM_CHAT_DEPLOYMENT; old LLM_PROFILE_*/LLM_TIER_BATCH names read as aliases),
+# one LLM call path (open circuit fails fast, no raw-SDK retry), every priced call counts
+# toward the daily budget (enforcement still off), rule-based intent routing (LLM re-classify
+# removed), tool choice per tenant (ai_config.routing.llm_tool_choice; env allowlist fallback).
+# ConfigMap gains LLM_CHAT_DEPLOYMENT first. Staging skipped per owner. Same rendered apply -f.
+# Previous digest: sha256:c99d125d4cdd5377eebaff7bda9e8f3f3529b5ce557499fa3aedf3f4287130ab
 images:
   - name: putin111/stayledger-ai-assistant-api
     newName: putin111/stayledger-ai-assistant-api
-    digest: sha256:c99d125d4cdd5377eebaff7bda9e8f3f3529b5ce557499fa3aedf3f4287130ab
+    digest: sha256:d0deb621db2cc8eccf699553e77fd65c7bd79e33ef5d5f420c29a86f58f4df1c

@@ -74,6 +74,9 @@ data:
   LLM_CACHE_DISABLE: '0'
   LLM_CACHE_MAX_ENTRIES: '512'
   LLM_CACHE_TTL_S: '300'
+  # ai-api 1.9.4: one chat tier. The three LLM_PROFILE_*/LLM_TIER_BATCH keys below stay
+  # until 1.9.4 is confirmed live (1.9.3 still needs them for a rollback), then get pruned.
+  LLM_CHAT_DEPLOYMENT: gpt-6-luna
   LLM_OPERATION_BOOKING_EXTRACT_MAX_TOKENS: '96'
   LLM_OPERATION_BOOKING_EXTRACT_TIMEOUT_S: '4'
   LLM_OPERATION_RAG_ANSWER_MAX_TOKENS: '300'

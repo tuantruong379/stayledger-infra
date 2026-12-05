@@ -44,6 +44,9 @@ data:
   # 2026-12-03: owner moved the resource to one chat deployment, gpt-6-luna, and deleted
   # gpt-5.4-mini/-nano and gpt-5.6-luna. Probed: ~0.8-1.2s for short prompts; requires
   # max_completion_tokens, temperature locked to 1 (handled by capabilities_for, ai-api 1.8.5).
+  # ai-api 1.9.4: one chat tier (LLM_CHAT_DEPLOYMENT). The three keys after it are
+  # deprecated aliases kept for a 1.9.3 rollback; prune once 1.9.4 is confirmed live.
+  LLM_CHAT_DEPLOYMENT: "gpt-6-luna"
   LLM_PROFILE_SIMPLE_DEPLOYMENT: "gpt-6-luna"
   LLM_PROFILE_REASONING_DEPLOYMENT: "gpt-6-luna"
   LLM_TIER_BATCH_DEPLOYMENT: "gpt-6-luna"

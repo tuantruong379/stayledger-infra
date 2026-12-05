@@ -253,16 +253,16 @@ data:
         {
           "id": 42,
           "type": "stat",
-          "title": "Reasoning share of requests (1h)",
+          "title": "Cost by tier (24h): chat / embed",
           "gridPos": { "x": 12, "y": 48, "w": 6, "h": 4 },
           "targets": [
             {
-              "expr": "(sum(rate(llm_requests_total{model_profile=\"reasoning\"}[1h])) / clamp_min(sum(rate(llm_requests_total{model_profile=~\"simple|reasoning\"}[1h])), 1e-9)) or vector(0)",
-              "legendFormat": "reasoning",
+              "expr": "sum by (model_profile) (increase(llm_cost_usd_total{tenant_id=~\"$tenant_id\",model_profile=~\"chat|embed\"}[24h]))",
+              "legendFormat": "{{model_profile}}",
               "refId": "A"
             }
           ],
-          "fieldConfig": { "defaults": { "unit": "percentunit", "decimals": 1, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 0.4}, {"color": "red", "value": 0.6}]} } }
+          "fieldConfig": { "defaults": { "unit": "currencyUSD", "decimals": 3 } }
         },
         {
           "id": 43,
