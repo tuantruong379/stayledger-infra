@@ -109,8 +109,9 @@ spec:
       terminationGracePeriodSeconds: 45
       containers:
         - name: landing
-          # Pin landing release/1.1.9 @ bfd2146 — PMS feature map + whats-included user guide.
-          image: putin111/stayledger-landing@sha256:dcfd349aa0b9cd14d4710e08327b1861ac02e98a65fd8e1a6353a44d958a9619
+          # Pin landing tag b5aa97f (sharp CVE fix): the digest live has run since it was set by tag.
+          # Pinned 2026-12-05 to close the GitOps drift; re-applying the old dcfd349a pin rolled landing back.
+          image: putin111/stayledger-landing@sha256:55b1c344971c168ef5c465f98f14532b61394b09d3fdd217e9f2e03c6c2e4b5a
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
