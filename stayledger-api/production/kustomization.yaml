@@ -35,7 +35,10 @@ images:
     # 02526c4 (release/1.5.8, 2026-12-04): the 14 other erased-type request bodies are validated
     # DTOs (platform-billing, ai-drafts reject, quota policy, OTA stub, promotions/validate,
     # guest-chat aggregate import); guard spec. No migration. Jenkins #1 green.
-    digest: sha256:6a60668eba61a34705bf19fcc88ee2c3a209cb79c483983a7449dbfba6d14244
+    # 5c8755e (release/1.5.9, 2026-12-05): AuditService keeps system:* pseudo-actors out of the
+    # audit_logs.userId FK (data.actor instead); ended 19 lost P2003 rows/day from AI Ops.
+    # No migration. Jenkins #1 green.
+    digest: sha256:a17377c8c6c160f32e52e7bb6e1db034cc2de465605545c1edde892fea2136a3
 
 patches:
   # Production uses ClusterIP + Traefik Ingress only (no NodePort).
