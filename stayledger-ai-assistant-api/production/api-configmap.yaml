@@ -158,7 +158,11 @@ data:
   REQUIRE_RESOLVED_PROPERTY: '1'
   ROUTER_SHADOW_VALIDATE: '0'
   TENANT_DAILY_CHAT_TURN_LIMIT: '0'
-  UVICORN_WORKERS: '2'
+  # 1 since 2026-12-05: the metrics registry is per process (no Prometheus multiprocess mode),
+  # so with 2 workers each scrape hit a different worker's counters. /readyz reset 53x/hour and
+  # http_requests_total showed ~300 req/s of fake traffic, breaking the app:error_ratio_5m and
+  # latency recording rules. 2 replicas keep HA; CPU sits at ~4% of request.
+  UVICORN_WORKERS: '1'
   WEBHOOK_CHAT_TURN_TIMEOUT_S: '60'
   WEBHOOK_RATE_LIMIT_FAIL_CLOSED: '1'
   WEBHOOK_RATE_LIMIT_PER_MINUTE: '600'
